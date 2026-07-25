@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlessDent | Odontología Especializada</title>
+    
+    <!-- Google Fonts: Playfair Display (Titulares Elegantes) & Plus Jakarta Sans (Texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#E6CA85',
+                            400: '#D4AF37',
+                            500: '#C5A059',
+                            600: '#B38E46',
+                            700: '#8C6D2D',
+                        },
+                        bronze: {
+                            800: '#3D3024',
+                            900: '#2A2118', // Nuevo fondo para Hero (Marrón cálido elegante)
+                        },
+                        warmBg: '#F8F5F0', // Fondo cálido cremoso
+                        sand: '#EFEAE1'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Estilos para animación de aparición progresiva al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays para efecto en cascada */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+    </style>
+</head>
+<body class="font-sans bg-warmBg text-bronze-900 antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- Topbar Informativa -->
+    <div class="bg-bronze-900 text-gold-300 text-xs py-2.5 px-4 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+            <div class="flex items-center gap-4">
+                <span>📍 Jr. Juan Crespo y Castillo 2749, Lima</span>
+                <span class="hidden md:inline">|</span>
+                <span class="hidden md:inline">✉️ blessdent.odonto@gmail.com</span>
+            </div>
+            <div class="flex items-center gap-3 font-semibold">
+                <span>✨ Fiestas Patrias: Inicia tu Ortodoncia pagando solo el 60% de la cuota inicial</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegación Principal -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gold-500/10 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 bg-bronze-900 rounded-full flex items-center justify-center p-1 border-2 border-gold-500 shadow-sm group-hover:scale-105 transition-transform">
+                        <img src="img/logo.jpg" alt="BlessDent Logo" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <div>
+                        <span class="font-serif font-extrabold text-xl sm:text-2xl tracking-wider text-bronze-900 block leading-none">BLESS DENT</span>
+                        <span class="text-[10px] sm:text-[11px] font-medium tracking-widest text-gold-600 uppercase block mt-1">Odontología Especializada</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-bronze-900 ml-auto mr-8">
+                    <a href="#especialidades" class="hover:text-gold-600 transition-colors">Especialidades</a>
+                    <a href="#casos" class="hover:text-gold-600 transition-colors">Casos Reales</a>
+                    <a href="#testimonios" class="hover:text-gold-600 transition-colors">Opiniones</a>
+                    <a href="#ubicacion" class="hover:text-gold-600 transition-colors">Ubícanos</a>
+                    <a href="#faq" class="hover:text-gold-600 transition-colors">Preguntas</a>
+                </div>
+
+                <!-- Botón CTA Solo en Escritorio (Hidden en móvil) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20agendar%20una%20evaluación%20odontológica." target="_blank" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-bold px-5 py-2.5 rounded-full text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <span>💬 Agendar Cita</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Hamburguesa (Solo en Móvil) -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" aria-label="Abrir Menú" class="text-bronze-900 hover:text-gold-600 p-2 rounded-xl focus:outline-none transition-colors border border-gold-500/20 bg-sand/40">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+        <!-- Fondo Oscuro Overlay para el Menú Móvil -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-bronze-900/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Panel Menú Lateral Móvil -->
+    <div id="mobile-sidebar" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-warmBg z-50 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between border-l border-gold-500/30">
+        <div>
+            <!-- Encabezado del Menú Lateral -->
+            <div class="p-6 border-b border-gold-500/20 flex justify-between items-center bg-white">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-bronze-900 rounded-full flex items-center justify-center p-1 border border-gold-500">
+                        <img src="img/logo.jpg" alt="BlessDent Logo" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <span class="font-serif font-bold text-lg text-bronze-900">Menú BlessDent</span>
+                </div>
+                <!-- Botón Cerrar (X) -->
+                <button id="close-menu-btn" aria-label="Cerrar Menú" class="text-gray-400 hover:text-bronze-900 p-2 rounded-full hover:bg-sand/60 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Enlaces de Navegación Móvil -->
+            <div class="p-6 flex flex-col space-y-4 text-bronze-900 font-semibold">
+                <a href="#especialidades" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Especialidades</a>
+                <a href="#mockup" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Simulación Mockup</a>
+                <a href="#casos" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Casos Reales</a>
+                <a href="#proceso" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Tu Proceso</a>
+                <a href="#testimonios" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Opiniones</a>
+                <a href="#ubicacion" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Ubícanos</a>
+                <a href="#faq" class="mobile-link py-2.5 px-4 rounded-xl hover:bg-sand/60 transition-colors flex items-center gap-3"></span> Preguntas Frecuentes</a>
+            </div>
+        </div>
+
+        <!-- Botón de Agendar Cita dentro del Menú Móvil -->
+        <div class="p-6 border-t border-gold-500/20 bg-white">
+            <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20agendar%20una%20evaluación%20odontológica." target="_blank" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm text-center">
+                <span>💬 Agendar Cita por WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section (Marrón Cálido Elegante) -->
+    <header class="relative bg-bronze-900 text-white overflow-hidden py-16 lg:py-24 border-b border-gold-500/30">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Texto del Hero -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-bold mb-6">
+                        <span>✨ Estética Dental & Ortodoncia de Alta Gama</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Lleva tu sonrisa al <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500">siguiente nivel</span>
+                    </h1>
+                    
+                    <p class="text-gold-100/90 text-base sm:text-lg mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Diseñamos tu sonrisa con maquetas y mockups odontológicos de prueba para que evalúes el resultado final antes de iniciar tu tratamiento.
+                    </p>
+
+                    <!-- Acciones CTA -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20información%20sobre%20la%20evaluación%20y%20maqueta%20de%20diseño." target="_blank" class="w-full sm:w-auto bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-extrabold px-8 py-4 rounded-full shadow-lg shadow-gold-500/20 text-center transition-all transform hover:-translate-y-1">
+                            Agenda tu Evaluación 🦷
+                        </a>
+                        <a href="#especialidades" class="w-full sm:w-auto bg-transparent border-2 border-gold-500/50 hover:border-gold-500 text-gold-300 font-bold px-8 py-4 rounded-full text-center transition-all">
+                            Ver Tratamientos
+                        </a>
+                    </div>
+
+                    <!-- Métricas Rápidas -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-gold-500/20 text-center lg:text-left">
+                        <div>
+                            <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">Mockup</p>
+                            <p class="text-xs text-gold-200/80 mt-1">Prueba Previa</p>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">100%</p>
+                            <p class="text-xs text-gold-200/80 mt-1">Garantizado</p>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-2xl sm:text-3xl text-gold-400">Financiado</p>
+                            <p class="text-xs text-gold-200/80 mt-1">Cuotas Cómodas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Imagen Destacada del Hero -->
+                <div class="lg:col-span-5 relative reveal delay-200">
+                    <div class="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden border-2 border-gold-500/40 shadow-2xl shadow-gold-500/10">
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Consulta Odontológica BlessDent" class="w-full h-[420px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-bronze-900 via-transparent to-transparent"></div>
+                        
+                        <div class="absolute bottom-6 left-6 right-6 bg-bronze-800/90 backdrop-blur-md p-4 rounded-2xl border border-gold-500/30">
+                            <p class="text-xs text-gold-300 font-bold uppercase tracking-wider">Especialidad Destacada</p>
+                            <p class="font-serif font-bold text-lg text-white">Carillas de Resina y Ortodoncia Estética</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Barra de Ventajas Estáticas (Fondo Calido) -->
+    <section class="bg-sand/60 py-8 border-b border-gold-500/10 shadow-sm relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center divide-y md:divide-y-0 md:divide-x divide-gold-500/20">
+                
+                <div class="py-3 md:py-0 reveal">
+                    <p class="font-serif font-bold text-xl text-gold-600">📐 Maqueta de Diagnóstico</p>
+                    <p class="text-xs text-gray-600 font-medium mt-1">Mira el mockup de tu nueva sonrisa antes de intervenir</p>
+                </div>
+                
+                <div class="py-3 md:py-0 reveal delay-100">
+                    <p class="font-serif font-bold text-xl text-bronze-900">💳 Planes de Financiamiento</p>
+                    <p class="text-xs text-gray-600 font-medium mt-1">Cuotas mensuales accesibles adaptadas a ti</p>
+                </div>
+                
+                <div class="py-3 md:py-0 reveal delay-200">
+                    <p class="font-serif font-bold text-xl text-gold-600">👨‍⚕️ Especialistas Calificados</p>
+                    <p class="text-xs text-gray-600 font-medium mt-1">Atención personalizada con materiales de alta calidad</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Especialidades -->
+    <section id="especialidades" class="py-16 md:py-24 bg-warmBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">Tratamientos Especializados</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-bronze-900">Nuestros Servicios Odontológicos</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Grilla de Servicios -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Tarjeta 1: Ortodoncia -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-gold-500/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group reveal delay-100">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Ortodoncia Brackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 right-4 bg-gold-500 text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-md">POPULAR</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif font-bold text-2xl text-bronze-900 mb-2">Ortodoncia</h3>
+                            <p class="text-gold-600 font-semibold text-xs uppercase tracking-wider mb-4">Brackets y Alineación</p>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Logra la alineación perfecta que siempre has deseado. Mejoramos tu mordida y la estética de tu rostro.
+                            </p>
+                            <ul class="text-xs text-gray-500 space-y-2 mb-6">
+                                <li>✓ Brackets estéticos y metálicos</li>
+                                <li>✓ Corrección de mordida y diastemas</li>
+                                <li>✓ Facilidades de cuota inicial</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20cotizar%20tratamiento%20de%20Ortodoncia." target="_blank" class="block w-full text-center bg-bronze-900 hover:bg-gold-500 text-white font-bold py-3 rounded-2xl transition-colors text-sm">
+                            Consultar Ortodoncia
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Estética Dental -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-gold-500/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group reveal delay-200">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80" alt="Estética Dental Carillas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif font-bold text-2xl text-bronze-900 mb-2">Estética Dental</h3>
+                            <p class="text-gold-600 font-semibold text-xs uppercase tracking-wider mb-4">Carillas y Blanqueamiento</p>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Cierra espacios entre dientes (diastemas) de forma natural, rápida y sin tratamientos invasivos.
+                            </p>
+                            <ul class="text-xs text-gray-500 space-y-2 mb-6">
+                                <li>✓ Carillas de resina estética</li>
+                                <li>✓ Blanqueamiento profesional</li>
+                                <li>✓ Diseño de sonrisa armonioso</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20información%20sobre%20Carillas%20y%20Blanqueamiento." target="_blank" class="block w-full text-center bg-bronze-900 hover:bg-gold-500 text-white font-bold py-3 rounded-2xl transition-colors text-sm">
+                            Consultar Estética
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Implantes Dentales -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-gold-500/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group reveal delay-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=600&q=80" alt="Implantes Dentales" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif font-bold text-2xl text-bronze-900 mb-2">Implantes</h3>
+                            <p class="text-gold-600 font-semibold text-xs uppercase tracking-wider mb-4">Restauración Fija</p>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Recupera la función masticatoria y la estética de tus piezas perdidas con una solución permanente y segura.
+                            </p>
+                            <ul class="text-xs text-gray-500 space-y-2 mb-6">
+                                <li>✓ Apariencia 100% natural</li>
+                                <li>✓ Procedimiento seguro y guiado</li>
+                                <li>✓ Materiales de alta durabilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20cotizar%20Implantes%20Dentales." target="_blank" class="block w-full text-center bg-bronze-900 hover:bg-gold-500 text-white font-bold py-3 rounded-2xl transition-colors text-sm">
+                            Consultar Implantes
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Rehabilitación Oral -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-gold-500/20 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group reveal delay-400">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80" alt="Rehabilitación Oral" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-serif font-bold text-2xl text-bronze-900 mb-2">Rehabilitación Oral</h3>
+                            <p class="text-gold-600 font-semibold text-xs uppercase tracking-wider mb-4">Salud Integral</p>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Restauramos la salud integral de tu boca mediante curaciones, coronas, puentes y prótesis personalizadas.
+                            </p>
+                            <ul class="text-xs text-gray-500 space-y-2 mb-6">
+                                <li>✓ Curaciones estéticas del tono dental</li>
+                                <li>✓ Coronas y Puentes de porcelana</li>
+                                <li>✓ Limpieza profunda y profilaxis</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20información%20sobre%20Rehabilitación%20Oral." target="_blank" class="block w-full text-center bg-bronze-900 hover:bg-gold-500 text-white font-bold py-3 rounded-2xl transition-colors text-sm">
+                            Consultar Rehabilitación
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Explicación del Mockup / Maqueta Prémium -->
+    <section id="mockup" class="py-16 bg-bronze-900 text-white relative overflow-hidden border-y border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-gradient-to-r from-bronze-800 to-bronze-900 rounded-3xl p-8 sm:p-12 border border-gold-500/40">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <div class="lg:col-span-8 reveal">
+                        <span class="text-gold-300 font-bold uppercase text-xs tracking-widest block mb-2">Planificación con Maqueta Odontológica</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-white mb-4">
+                            Mira cómo quedará tu sonrisa antes de empezar 
+                        </h2>
+                        <p class="text-gold-100/90 text-base leading-relaxed mb-6 font-light">
+                            En BlessDent realizamos una <span class="font-bold text-white">maqueta de prueba (Mockup)</span> sobre tus dientes. Esto te permite previsualizar la forma, tamaño y armonía de tu nueva sonrisa en vivo antes de realizar cualquier procedimiento definitivo.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-semibold text-gold-300">
+                            <div class="flex items-center gap-2"><span> Diagnóstico sin sorpresas</span></div>
+                            <div class="flex items-center gap-2"><span> Prueba de forma y color</span></div>
+                            <div class="flex items-center gap-2"><span> Presupuesto claro</span></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 text-center lg:text-right reveal delay-200">
+                        <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20quiero%20agendar%20una%20evaluación%20con%20maqueta/mockup." target="_blank" class="inline-block bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-white font-extrabold px-8 py-4 rounded-full shadow-lg transition-all transform hover:scale-105">
+                            Solicitar Mockup de Prueba
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: Casos Reales / Antes y Después -->
+    <section id="casos" class="py-16 md:py-24 bg-warmBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">Resultados Garantizados</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-bronze-900">Transformaciones: Antes y Después</h2>
+                <p class="text-gray-600 text-sm mt-3">Casos reales de cambio y diseño de sonrisa en nuestro centro en Lima.</p>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Caso 1: Cierre de Diastema -->
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-100 flex flex-col justify-between">
+                    <div>
+                        <!-- Contenedor Comparativo Antes y Después -->
+                        <div class="grid grid-cols-2 gap-2 h-48 rounded-2xl mb-4 overflow-hidden relative">
+                            <!-- Imagen Antes -->
+                            <div class="relative h-full">
+                                <img src="img/antes1.png" alt="Antes - Cierre de Diastema" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">ANTES</span>
+                            </div>
+                            <!-- Imagen Después -->
+                            <div class="relative h-full">
+                                <img src="img/despues1.jpg" alt="Después - Cierre de Diastema" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 right-2 bg-gold-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow">DESPUÉS</span>
+                            </div>
+                        </div>
+
+                        <span class="text-gold-600 font-bold text-xs uppercase tracking-wider block mb-1">Carillas de Resina</span>
+                        <h3 class="font-serif font-bold text-xl text-bronze-900 mb-2">Cierre de Diastema</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                            Cierre del espacio entre dientes frontales sin desgastar el esmalte, logrando una sonrisa continua y natural en una sola cita.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Caso 2: Ortodoncia Estética -->
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-200 flex flex-col justify-between">
+                    <div>
+                        <!-- Contenedor Comparativo Antes y Después -->
+                        <div class="grid grid-cols-2 gap-2 h-48 rounded-2xl mb-4 overflow-hidden relative">
+                            <!-- Imagen Antes -->
+                            <div class="relative h-full">
+                                <img src="img/antes2.jpg" alt="Antes - Ortodoncia" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">ANTES</span>
+                            </div>
+                            <!-- Imagen Después -->
+                            <div class="relative h-full">
+                                <img src="img/despues2.jpg" alt="Después - Ortodoncia" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 right-2 bg-gold-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow">DESPUÉS</span>
+                            </div>
+                        </div>
+
+                        <span class="text-gold-600 font-bold text-xs uppercase tracking-wider block mb-1">Ortodoncia Correctiva</span>
+                        <h3 class="font-serif font-bold text-xl text-bronze-900 mb-2">Alineación de Mordida</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                            Corrección de apiñamiento severo y nivelación del arco de la sonrisa, mejorando la estética facial y la función masticatoria.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Caso 3: Blanqueamiento Profesional -->
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-300 flex flex-col justify-between">
+                    <div>
+                        <!-- Contenedor Comparativo Antes y Después -->
+                        <div class="grid grid-cols-2 gap-2 h-48 rounded-2xl mb-4 overflow-hidden relative">
+                            <!-- Imagen Antes -->
+                            <div class="relative h-full">
+                                <img src="img/antes3.jpg" alt="Antes - Blanqueamiento" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">ANTES</span>
+                            </div>
+                            <!-- Imagen Después -->
+                            <div class="relative h-full">
+                                <img src="img/despues3.jpg" alt="Después - Blanqueamiento" class="w-full h-full object-cover">
+                                <span class="absolute bottom-2 right-2 bg-gold-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow">DESPUÉS</span>
+                            </div>
+                        </div>
+
+                        <span class="text-gold-600 font-bold text-xs uppercase tracking-wider block mb-1">Blanqueamiento Láser</span>
+                        <h3 class="font-serif font-bold text-xl text-bronze-900 mb-2">Aclaramiento Dental</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed mb-4">
+                            Aclaramiento de hasta varios tonos en la escala de color dental, removiendo pigmentaciones y devolviendo un brillo brillante.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Proceso de Atención en 4 Pasos -->
+    <section id="proceso" class="py-16 bg-sand/40 border-y border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs block mb-2">Paso a Paso</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-bronze-900">¿Cómo inicias tu tratamiento?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 text-center reveal delay-100">
+                    <div class="w-12 h-12 bg-gold-500 text-white font-serif font-bold text-xl rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">1</div>
+                    <h3 class="font-serif font-bold text-lg text-bronze-900 mb-2">Evaluación Inicial</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Revisión clínica completa e identificación de tus objetivos estéticos.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 text-center reveal delay-200">
+                    <div class="w-12 h-12 bg-gold-500 text-white font-serif font-bold text-xl rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">2</div>
+                    <h3 class="font-serif font-bold text-lg text-bronze-900 mb-2">Diseño y Mockup</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Probamos la maqueta de tu dentadura para que apruebes el cambio previamente.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 text-center reveal delay-300">
+                    <div class="w-12 h-12 bg-gold-500 text-white font-serif font-bold text-xl rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">3</div>
+                    <h3 class="font-serif font-bold text-lg text-bronze-900 mb-2">Tratamiento</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">Procedimiento cómodo, rápido y sin molestias con materiales de alta calidad.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-gold-500/20 text-center reveal delay-400">
+                    <div class="w-12 h-12 bg-gold-500 text-white font-serif font-bold text-xl rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm">4</div>
+                    <h3 class="font-serif font-bold text-lg text-bronze-900 mb-2">Sonrisa Soñada</h3>
+                    <p class="text-xs text-gray-500 leading-relaxed">¡Listo! Disfrutas de tu nueva sonrisa con controles periódicos de mantenimiento.</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Testimonios de Pacientes -->
+    <section id="testimonios" class="py-16 md:py-24 bg-warmBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs block mb-2">Experiencias Reales</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-bronze-900">Lo que dicen nuestros pacientes</h2>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="bg-white p-8 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-100">
+                    <div class="text-gold-500 text-sm mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 font-light">
+                        "Tenía muchas dudas sobre hacerme carillas por si quedaban artificiales. Cuando me mostraron la maqueta de prueba quedé encantada. El resultado final fue idéntico y muy natural."
+                    </p>
+                    <p class="font-serif font-bold text-bronze-900 text-sm">- Camila V.</p>
+                    <p class="text-[11px] text-gray-400">Tratamiento de Estética Dental</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-200">
+                    <div class="text-gold-500 text-sm mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 font-light">
+                        "Inicié mi tratamiento de ortodoncia aprovechando la facilidad de pago de la inicial. La atención de los doctores en la sede de Lima es súper puntual y muy profesional."
+                    </p>
+                    <p class="font-serif font-bold text-bronze-900 text-sm">- Rodrigo M.</p>
+                    <p class="text-[11px] text-gray-400">Tratamiento de Ortodoncia</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gold-500/20 shadow-sm reveal delay-300">
+                    <div class="text-gold-500 text-sm mb-4">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6 font-light">
+                        "Súper recomendados. Me explicaron cada detalle de mi curación y limpiezas sin apuros. El consultorio es muy acogedor y la atención de primera."
+                    </p>
+                    <p class="font-serif font-bold text-bronze-900 text-sm">- Andrea P.</p>
+                    <p class="text-[11px] text-gray-400">Rehabilitación y Limpieza</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+        <!-- SECCIÓN: Ubícanos / Mapa y Horarios -->
+    <section id="ubicacion" class="py-16 md:py-24 bg-warmBg border-t border-gold-500/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs sm:text-sm block mb-2">Visítanos en Lima</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-bronze-900">¿Dónde nos encontramos?</h2>
+                <p class="text-gray-600 text-sm mt-3">Te esperamos en un ambiente cómodo, seguro y equipado con la mejor tecnología dental.</p>
+                <div class="w-24 h-1 bg-gold-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Tarjeta de Información de Contacto -->
+                <div class="lg:col-span-5 bg-white p-8 rounded-3xl border border-gold-500/20 shadow-sm flex flex-col justify-between reveal delay-100">
+                    <div>
+                        <h3 class="font-serif font-bold text-2xl text-bronze-900 mb-6">Sede Principal</h3>
+                        
+                        <ul class="space-y-6 text-sm text-gray-700">
+                            <!-- Dirección -->
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-2xl bg-sand/60 border border-gold-500/30 flex items-center justify-center shrink-0 text-gold-600 font-bold">
+                                    📍
+                                </div>
+                                <div>
+                                    <strong class="block text-bronze-900 font-semibold mb-0.5">Dirección:</strong>
+                                    <span>Jr. Juan Crespo y Castillo 2749, Lima, Perú (15101)</span>
+                                </div>
+                            </li>
+
+                            <!-- Atención previa cita -->
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-2xl bg-sand/60 border border-gold-500/30 flex items-center justify-center shrink-0 text-gold-600 font-bold">
+                                    ⏰
+                                </div>
+                                <div>
+                                    <strong class="block text-bronze-900 font-semibold mb-0.5">Horarios de Atención:</strong>
+                                    <span>Atención previa cita agendada</span>
+                                    <p class="text-xs text-gray-500 mt-1">Lunes a Sábado (Consul de disponibilidad por WhatsApp)</p>
+                                </div>
+                            </li>
+
+                            <!-- Teléfono y WhatsApp -->
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-2xl bg-sand/60 border border-gold-500/30 flex items-center justify-center shrink-0 text-gold-600 font-bold">
+                                    📱
+                                </div>
+                                <div>
+                                    <strong class="block text-bronze-900 font-semibold mb-0.5">Central Telefónica / WhatsApp:</strong>
+                                    <a href="https://wa.me/51949795409" target="_blank" class="text-gold-600 font-bold hover:underline">
+                                        +51 949 795 409
+                                    </a>
+                                </div>
+                            </li>
+
+                            <!-- Correo Electrónico -->
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-2xl bg-sand/60 border border-gold-500/30 flex items-center justify-center shrink-0 text-gold-600 font-bold">
+                                    ✉️
+                                </div>
+                                <div>
+                                    <strong class="block text-bronze-900 font-semibold mb-0.5">Correo Electrónico:</strong>
+                                    <span class="text-gray-600 break-all">blessdent.odonto@gmail.com</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Botón de Acción Directo -->
+                    <div class="pt-8 mt-6 border-t border-gray-100">
+                        <a href="https://maps.google.com/?q=Jr.+Juan+Crespo+y+Castillo+2749,+Lima" target="_blank" rel="noopener noreferrer" class="w-full bg-bronze-900 hover:bg-gold-500 text-white font-bold py-3.5 px-6 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2 text-sm shadow-md">
+                            <span>🗺️ Abrir ruta en Google Maps</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Interactivo de Google Maps -->
+                <div class="lg:col-span-7 bg-white p-3 rounded-3xl border border-gold-500/20 shadow-sm min-h-[380px] reveal delay-200">
+                    <div class="w-full h-full min-h-[360px] rounded-2xl overflow-hidden relative">
+                        <iframe 
+                            title="Ubicación BlessDent"
+                            class="w-full h-full border-0 min-h-[360px]" 
+                            src="https://maps.google.com/maps?q=-12.037436,-77.075220&hl=es&z=18&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Preguntas Frecuentes -->
+    <section id="faq" class="pt-12 pb-16 md:pt-16 md:pb-24 bg-sand/30 border-t border-gold-500/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12 reveal">
+                <span class="text-gold-600 font-bold tracking-widest uppercase text-xs block mb-2">Resuelve tus dudas</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-bronze-900">Preguntas Frecuentes</h2>
+            </div>
+
+            <div class="space-y-4">
+                
+                <details class="group bg-white rounded-2xl border border-gold-500/20 shadow-sm cursor-pointer p-6 transition-all reveal delay-100">
+                    <summary class="flex justify-between items-center font-bold text-bronze-900 text-base sm:text-lg">
+                        ¿Cómo funciona la promoción de Ortodoncia en cuota inicial?
+                        <span class="text-gold-600 transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-gray-600 text-sm mt-4 leading-relaxed font-normal">
+                        Para facilitar el inicio de tu tratamiento de brackets, solo cancelas el 60% del valor de la cuota inicial. El monto restante se fracciona en tus controles mensuales.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-gold-500/20 shadow-sm cursor-pointer p-6 transition-all reveal delay-200">
+                    <summary class="flex justify-between items-center font-bold text-bronze-900 text-base sm:text-lg">
+                        ¿Qué es una maqueta odontológica o Mockup y para qué sirve?
+                        <span class="text-gold-600 transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-gray-600 text-sm mt-4 leading-relaxed font-normal">
+                        Es una prueba estética temporal que se coloca sobre tus dientes antes del tratamiento definitivo. Te permite verte al espejo, evaluar la forma y decidir si te gusta el diseño final con total seguridad.
+                    </p>
+                </details>
+
+                <details class="group bg-white rounded-2xl border border-gold-500/20 shadow-sm cursor-pointer p-6 transition-all reveal delay-300">
+                    <summary class="flex justify-between items-center font-bold text-bronze-900 text-base sm:text-lg">
+                        ¿Atienden con cita previa y en qué horarios?
+                        <span class="text-gold-600 transition-transform group-open:rotate-180">▼</span>
+                    </summary>
+                    <p class="text-gray-600 text-sm mt-4 leading-relaxed font-normal">
+                        Atendemos mediante cita agendada para garantizar una atención puntual y personalizada. Puedes escribirnos directamente a nuestro WhatsApp para coordinar tu horario.
+                    </p>
+                </details>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Premium -->
+    <footer class="bg-bronze-900 text-white pt-16 pb-12 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-gold-500/20">
+                
+                <!-- Columna 1: Marca -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center p-1 border-2 border-gold-500">
+                            <img src="img/logo.jpg" alt="BlessDent Logo" class="w-full h-full object-contain rounded-full" onerror="this.src=''">
+                        </div>
+                        <div>
+                            <span class="font-serif font-extrabold text-2xl text-white block leading-none">BLESS DENT</span>
+                            <span class="text-xs text-gold-400 font-semibold tracking-wider uppercase block mt-1">Odontología Especializada</span>
+                        </div>
+                    </div>
+                    <p class="text-gold-100/80 text-sm leading-relaxed font-light mb-6">
+                        Cuidamos tu sonrisa con tratamientos pensados para tu salud, comodidad y confianza. Porque una sonrisa sana no solo se ve bien, también se siente bien.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div class="md:col-span-3">
+                    <h4 class="font-serif font-bold text-lg text-gold-400 mb-6">Tratamientos</h4>
+                    <ul class="space-y-3 text-sm text-gold-100/80">
+                        <li><a href="#especialidades" class="hover:text-gold-400 transition-colors">Ortodoncia Estética</a></li>
+                        <li><a href="#especialidades" class="hover:text-gold-400 transition-colors">Carillas y Blanqueamiento</a></li>
+                        <li><a href="#especialidades" class="hover:text-gold-400 transition-colors">Implantes Dentales</a></li>
+                        <li><a href="#especialidades" class="hover:text-gold-400 transition-colors">Rehabilitación Oral</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto y Redes Sociales -->
+                <div class="md:col-span-4">
+                    <h4 class="font-serif font-bold text-lg text-gold-400 mb-6">Contacto y Ubicación</h4>
+                    <ul class="space-y-3.5 text-sm text-gold-100/80 mb-6">
+                        <li class="flex items-start gap-3">
+                            <span>📍</span>
+                            <span>Jr. Juan Crespo y Castillo 2749, Lima, Perú (15101)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span>📱</span>
+                            <span>+51 949 795 409</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span>✉️</span>
+                            <span>blessdent.odonto@gmail.com</span>
+                        </li>
+                    </ul>
+
+                    <!-- Enlace a Facebook oficial -->
+                    <div class="pt-2">
+                        <p class="text-xs font-semibold text-gold-400 uppercase tracking-wider mb-3">Síguenos en redes:</p>
+                        <a href="https://www.facebook.com/profile.php?id=61578335160835" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-bronze-800 hover:bg-gold-500 text-white font-semibold text-xs px-4 py-2.5 rounded-full border border-gold-500/30 transition-all duration-300 hover:scale-105 group">
+                            <svg class="w-4 h-4 fill-current text-gold-400 group-hover:text-white transition-colors" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            <span>Facebook / BlessDent</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gold-300/60 gap-4">
+                <p>© 2026 BlessDent. Todos los derechos reservados.</p>
+                <p>Odontología Especializada & Estética Dental</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/51949795409?text=Hola%20BlessDent,%20deseo%20agendar%20una%20cita." target="_blank" aria-label="Contacto WhatsApp" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all">
+        <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.514 0-9.999 4.486-9.999 10 0 1.996.589 3.854 1.603 5.421l-1.635 5.98 6.136-1.61c1.517.88 3.272 1.388 5.127 1.388 5.514 0 10-4.486 10-10s-4.486-10-10.032-10zm5.82 14.179c-.244.688-1.428 1.354-1.977 1.411-.519.054-1.189.245-3.837-.828-3.21-1.299-5.234-4.57-5.393-4.783-.158-.213-1.299-1.73-1.299-3.298 0-1.568.82-2.338 1.11-2.658.291-.32.635-.4.847-.4.213 0 .425.002.609.01.196.008.458-.074.717.548.263.629.898 2.193.978 2.355.08.163.133.353.026.567-.106.213-.159.346-.318.533-.159.187-.335.417-.478.56-.159.158-.325.33-.14.647.186.318.828 1.368 1.776 2.213 1.22 1.087 2.248 1.424 2.566 1.583.318.158.503.133.688-.08.186-.213.795-.927 1.008-1.245.213-.318.425-.265.716-.158.291.106 1.854.874 2.172 1.033.318.158.53.238.609.37.08.133.08.767-.164 1.455z"/></svg>
+    </a>
+
+    <!-- Script de Funcionalidad e Interacciones Complete -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. Acordeón interactivo para las Preguntas Frecuentes
+            const faqDetails = document.querySelectorAll('#faq details');
+
+            faqDetails.forEach((targetDetail) => {
+                targetDetail.addEventListener('click', () => {
+                    faqDetails.forEach((detail) => {
+                        if (detail !== targetDetail) {
+                            detail.removeAttribute('open');
+                        }
+                    });
+                });
+            });
+
+            // 2. Clic suave en enlaces del menú
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const targetId = link.getAttribute('href');
+                    if (targetId && targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            e.preventDefault();
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // 3. Sombra en Navbar al hacer Scroll
+            const navbar = document.querySelector('nav');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+
+            // 4. Animación de aparición progresiva al hacer scroll (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            revealElements.forEach(el => revealOnScroll.observe(el));
+
+            // Lógica para abrir y cerrar el Menú Lateral Móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function openMobileMenu() {
+                mobileOverlay.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileOverlay.classList.remove('opacity-0');
+                    mobileSidebar.classList.remove('translate-x-full');
+                }, 10);
+                document.body.classList.add('overflow-hidden'); // Evita scroll de fondo
+            }
+
+            function closeMobileMenu() {
+                mobileSidebar.classList.add('translate-x-full');
+                mobileOverlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    mobileOverlay.classList.add('hidden');
+                    document.body.classList.remove('overflow-hidden');
+                }, 300);
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeMobileMenu);
+
+            // Cerrar menú automáticamente cuando se hace clic en cualquier enlace
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
